@@ -22,7 +22,7 @@ export const seo: Record<Locale, Record<Page, Entry> & { upcoming: string; conce
     gallery: { title: 'Fotoğraflar', description: 'Kürt şarkıcı Azad Bedran’ın resmî fotoğrafları: portreler, stüdyo çekimleri ve sahneden kareler. Büyütmek için bir fotoğrafa dokunun.' },
     news: { title: 'Haberler', description: 'Azad Bedran’dan en son haberler: Vegerîn albümünden yeni şarkılar, klipler, konserler ve sahne performansları.' },
     contact: { title: 'Booking ve İletişim', description: 'Konser, düğün, festival ve basın talepleri için: Azad Bedran’ın menajeri Ozan Kızılkar, telefon veya WhatsApp ile.' },
-    upcoming: 'Yaklaşan konserler',
+    upcoming: 'Yaklaşan',
     concertsNone: 'Azad Bedran konserleri: tarihler, mekânlar, biletler ve rezervasyon. Avrupa ve Türkiye’deki geçmiş konserler; booking için menajer Ozan Kızılkar.',
   },
   en: {
