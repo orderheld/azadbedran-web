@@ -601,3 +601,7 @@ html.menu-open .mini-player, html.menu-open .show-pop { display: none; }
   .sources ul { gap: 0; }
   .sources a { display: inline-block; padding-block: 11px; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 5px; }
 }
+/* Tägliche Prüfung 08.12.: Footer-Links mit 44px Tap-Fläche, gleicher Zeilenabstand */
+.footer-cols li:has(> a) { padding-block: 0; }
+.footer-cols li > a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+.platform-strip a { min-height: 44px; padding-block: 0; }

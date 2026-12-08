@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/concerts'>
   const { upcoming } = await getConcerts()
   const s = seo[lang]
   const list = upcoming.slice(0, 4).map((c) => `${formatDate(c.date, lang)} ${c.city}`).join(' · ')
-  const description = list ? `${s.concerts.description} ${s.upcoming}: ${list}.` : s.concerts.description
+  const description = list ? `${s.concerts.description} ${s.upcoming}: ${list}.` : s.concertsNone
   return pageMeta(lang, '/concerts', s.concerts.title, description, { url: `/og/concerts-${lang}.jpg`, width: 1200, height: 630, alt: s.concerts.title })
 }
 
