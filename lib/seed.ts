@@ -31,6 +31,12 @@ const tour = '/images/poster-kasim-2026.jpg'
 // Quellen: Tourplakat „Kasım Konserleri“ und Veranstalterplakat St. Petersburg (von Ferhat, 29.10.2026),
 // biletsirasi.com/konser/azad-bedran und izmir.art (abgerufen 28.10.2026)
 export const seedConcerts: Concert[] = [
+  // Quelle: Instagram-Plakate @azadbedran (von Ferhat, 08.12.2026). Urfa: Tickets laut Plakat bei Bubilet, Passo, Biletix –
+  // am 08.12.2026 online noch kein Eintrag gefunden, daher Kontaktnummer statt Ticketlink.
+  { id: 18, date: '2027-01-16', time: '20:00', city: 'Rîha / Urfa', venue: 'Urfa City AVM Konferans Salonu', address: null, country: 'TR', ticketUrl: null, phone: '+90 542 634 60 62', poster: '/images/poster-urfa-2027.jpg', soldOut: false },
+  { id: 17, date: '2026-12-31', time: '16:00', city: 'Hildesheim', venue: 'Acar Event Center – Şeva Sersalê 2027', address: 'Bischofskamp 23B, 31137 Hildesheim', country: 'DE', ticketUrl: null, phone: '+49 172 9884056', poster: '/images/poster-hildesheim-sersal-2027.jpg', soldOut: false },
+  { id: 16, date: '2026-12-26', time: '21:00', city: 'Basel', venue: 'Ezgi Türkü Evi', address: 'Auf dem Wolf 4', country: 'CH', ticketUrl: null, phone: '+41 76 252 17 89', poster: '/images/poster-basel-2026.jpg', soldOut: false },
+
   { id: 11, date: '2026-11-15', time: '19:00', city: 'Sankt Petersburg', venue: 'Skazka Vostoka „1001 ночь“', address: 'Lesnoy prospekt 48', country: 'RU', ticketUrl: null, phone: '+7 981 717-60-62', poster: '/images/poster-st-petersburg-2026.jpg', soldOut: false },
   { id: 12, date: '2026-11-27', time: null, city: 'Paris', venue: null, address: null, country: 'FR', ticketUrl: null, phone: null, poster: tour, soldOut: false },
   { id: 13, date: '2026-11-28', time: null, city: 'Reims', venue: null, address: null, country: 'FR', ticketUrl: null, phone: null, poster: tour, soldOut: false },

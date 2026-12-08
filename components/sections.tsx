@@ -114,7 +114,7 @@ export function ConcertList({ concerts, t, lang, past }: Base & { concerts: Conc
             </time>
             <div className="concert-place">
               <strong>{c.city}</strong>
-              <span>{c.venue ?? t.concerts.venueTba} · {countryName(c.country, lang)}</span>
+              <span>{c.venue ? `${c.venue} · ` : past ? '' : `${t.concerts.venueTba} · `}{countryName(c.country, lang)}</span>
             </div>
             {!past && <div className="concert-action"><ConcertAction c={c} t={t} /></div>}
           </li>
