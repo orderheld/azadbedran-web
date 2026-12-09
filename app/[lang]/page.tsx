@@ -7,7 +7,7 @@ import { ArrowRight } from '@/components/Icons'
 import {
   AlbumSpotlight, ConcertList, Facts, LatestRelease, ManagerCard, MoreLink, NewsGrid, NextShow, PlatformStrip, ReleaseGrid, Rule, SectionHead, VideoGrid, daysUntil,
 } from '@/components/sections'
-import { dateParts, isLocale } from '@/lib/i18n'
+import { dateParts, isLocale, placeName } from '@/lib/i18n'
 import { href } from '@/lib/routes'
 import { images, site } from '@/lib/site'
 import { getConcerts, getNews, loadDict } from '@/lib/content'
@@ -49,7 +49,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
         {next && (
           <Link href={href(lang, 'concerts')} className="hero-next">
             <span className="eyebrow">{t.hero.nextShow}</span>
-            <span className="hero-next-main">{dateParts(next.date, lang).day} {dateParts(next.date, lang).month} · {next.city}</span>
+            <span className="hero-next-main">{dateParts(next.date, lang).day} {dateParts(next.date, lang).month} · {placeName(next, lang)}</span>
             <span className="pill">{t.concerts.daysLeft(daysUntil(next.date))}</span>
           </Link>
         )}
