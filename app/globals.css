@@ -585,7 +585,7 @@ html.menu-open .mini-player, html.menu-open .show-pop { display: none; }
 .mp-close::after, .show-pop-close::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; }
 /* 404-Seite */
 .nf { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: calc(var(--header) + 40px) 80px; }
-.nf-logo { display: block; width: 200px; color: var(--cream); margin-bottom: 48px; }
+.nf-logo { display: flex; align-items: center; min-height: 44px; width: 200px; color: var(--cream); margin-bottom: 40px; }
 .nf-code { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(4.5rem, 14vw, 8rem); line-height: 1; color: var(--amber); }
 .nf-title { margin: 12px 0 8px; font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); color: var(--cream); }
 .nf-text { margin: 0 0 32px; color: var(--muted); font-size: var(--fs-base); }

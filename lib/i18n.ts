@@ -7,7 +7,7 @@ export const localeNames: Record<Locale, string> = { ku: 'Kurmancî', tr: 'Türk
 export const htmlLang: Record<Locale, string> = { ku: 'ku', tr: 'tr', en: 'en', ru: 'ru' }
 
 const months: Record<Locale, string[]> = {
-  ku: ['Çile', 'Sibat', 'Adar', 'Nîsan', 'Gulan', 'Hezîran', 'Tîrmeh', 'Tebax', 'Îlon', 'Cotmeh', 'Mijdar', 'Kanûn'],
+  ku: ['Çile', 'Sibat', 'Adar', 'Nîsan', 'Gulan', 'Hezîran', 'Tîrmeh', 'Tebax', 'Îlon', 'Cotmeh', 'Mijdar', 'Berfanbar'],
   tr: ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
@@ -187,7 +187,7 @@ const ku = {
       {
         h: 'Li ser sahneyê',
         p: [
-          'Azad Bedran li Amed, Stenbol, Adana, Bursa, Êlih, Sêrt û Îzmîrê konser dane; li derveyî welat jî li Ewropa, Rûsya, Ermenistan û Qazaxistanê derketiye ser sahneyê. Di Newroza 2025an de li Erdîşa Wanê û li Colemêrgê stran gotin, û di 14ê Kanûna 2025an de li Kolnê (Almanya) di salona Sartoryê de konser da. Di Tîrmeha 2026an de albûma zindî Evîna Azad (Live) bi 13 stranan derket. Di Mijdarê 2026an de li Sankt Petersburg, Parîs, Reims û Kielê konser dide.',
+          'Azad Bedran li Amed, Stenbol, Adana, Bursa, Êlih, Sêrt û Îzmîrê konser dane; li derveyî welat jî li Ewropa, Rûsya, Ermenistan û Qazaxistanê derketiye ser sahneyê. Di Newroza 2025an de li Erdîşa Wanê û li Colemêrgê stran gotin, û di 14ê Berfanbara 2025an de li Kolnê (Almanya) di salona Sartoryê de konser da. Di Tîrmeha 2026an de albûma zindî Evîna Azad (Live) bi 13 stranan derket. Di Mijdara 2026an de li Sankt Petersburg, Parîs, Reims û Kielê derket ser sahneyê.',
         ],
       },
     ],
@@ -345,7 +345,7 @@ const tr: Dict = {
       {
         h: 'Sahnede',
         p: [
-          'Diyarbakır, İstanbul, Adana, Bursa, Batman, Siirt ve İzmir’de konserler verdi; yurt dışında Avrupa, Rusya, Ermenistan ve Kazakistan’da sahneye çıktı. Newroz 2025’te Van Erciş ve Hakkari’de sahne aldı; 14 Aralık 2025’te Köln’de (Almanya) Sartory salonunda konser verdi. Temmuz 2026’da 13 şarkılık canlı albümü Evîna Azad (Live) yayımlandı. Kasım 2026’da St. Petersburg, Paris, Reims ve Kiel’de konserleri var.',
+          'Diyarbakır, İstanbul, Adana, Bursa, Batman, Siirt ve İzmir’de konserler verdi; yurt dışında Avrupa, Rusya, Ermenistan ve Kazakistan’da sahneye çıktı. Newroz 2025’te Van Erciş ve Hakkari’de sahne aldı; 14 Aralık 2025’te Köln’de (Almanya) Sartory salonunda konser verdi. Temmuz 2026’da 13 şarkılık canlı albümü Evîna Azad (Live) yayımlandı. Kasım 2026’da St. Petersburg, Paris, Reims ve Kiel’de sahne aldı.',
         ],
       },
     ],
@@ -501,7 +501,7 @@ const en: Dict = {
       {
         h: 'On stage',
         p: [
-          'Azad Bedran has played concerts in Diyarbakır, Istanbul, Adana, Bursa, Batman, Siirt and İzmir, and has performed abroad in Europe, Russia, Armenia and Kazakhstan. At Newroz 2025 he sang in Erciş (Van) and Hakkari, and on 14 December 2025 he played the Sartory hall in Cologne, Germany. In July 2026 he released the 13-track live album Evîna Azad (Live). In November 2026 he plays St. Petersburg, Paris, Reims and Kiel.',
+          'Azad Bedran has played concerts in Diyarbakır, Istanbul, Adana, Bursa, Batman, Siirt and İzmir, and has performed abroad in Europe, Russia, Armenia and Kazakhstan. At Newroz 2025 he sang in Erciş (Van) and Hakkari, and on 14 December 2025 he played the Sartory hall in Cologne, Germany. In July 2026 he released the 13-track live album Evîna Azad (Live). In November 2026 he played St. Petersburg, Paris, Reims and Kiel.',
         ],
       },
     ],
@@ -657,7 +657,7 @@ const ru: Dict = {
       {
         h: 'На сцене',
         p: [
-          'Азад Бедран выступал в Диярбакыре, Стамбуле, Адане, Бурсе, Батмане, Сиирте и Измире, а за рубежом – в Европе, России, Армении и Казахстане. На Новруз 2025 года он пел в Эрджише (Ван) и Хаккари, а 14 декабря 2025 года дал концерт в зале Sartory в Кёльне (Германия). В июле 2026 года вышел концертный альбом Evîna Azad (Live) из 13 песен. В ноябре 2026 года он выступает в Санкт-Петербурге, Париже, Реймсе и Киле.',
+          'Азад Бедран выступал в Диярбакыре, Стамбуле, Адане, Бурсе, Батмане, Сиирте и Измире, а за рубежом – в Европе, России, Армении и Казахстане. На Новруз 2025 года он пел в Эрджише (Ван) и Хаккари, а 14 декабря 2025 года дал концерт в зале Sartory в Кёльне (Германия). В июле 2026 года вышел концертный альбом Evîna Azad (Live) из 13 песен. В ноябре 2026 года он выступил в Санкт-Петербурге, Париже, Реймсе и Киле.',
         ],
       },
     ],
