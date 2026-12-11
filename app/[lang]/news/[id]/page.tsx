@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/news/[id]'
   if (!item) return {}
   const text = item.body[lang].replace(/\s+/g, ' ')
   const description = text.length > 160 ? `${text.slice(0, 157).replace(/\s\S*$/, '')}…` : text
-  return pageMeta(lang, `/news/${id}`, item.title[lang], description, item.image ? { url: item.image, alt: item.title[lang] } : undefined, 'article')
+  return pageMeta(lang, `/news/${id}`, item.seoTitle?.[lang] ?? item.title[lang], description, item.image ? { url: item.image, alt: item.title[lang] } : undefined, 'article')
 }
 
 export default async function NewsArticle({ params }: PageProps<'/[lang]/news/[id]'>) {

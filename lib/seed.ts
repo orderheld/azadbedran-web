@@ -19,6 +19,8 @@ export type NewsItem = {
   id: number
   date: string
   title: { ku: string; tr: string; en: string; ru: string }
+  /** Kürzerer Titel für Suchmaschinen/Teilen, wenn `title` zu lang ist (Google kürzt ab ~60 Zeichen) */
+  seoTitle?: { ku: string; tr: string; en: string; ru: string }
   body: { ku: string; tr: string; en: string; ru: string }
   image: string | null
   link: string | null
@@ -65,6 +67,7 @@ export const seedNews: NewsItem[] = [
     id: 8,
     date: '2026-11-20',
     title: { ku: 'Du stranên nû ji “Vegerîn”: “Vegerîn (Cano)” û “Gulperîya Zozanan”', tr: '“Vegerîn” albümünden iki yeni şarkı: “Vegerîn (Cano)” ve “Gulperîya Zozanan”', en: 'Two new songs from “Vegerîn”: “Vegerîn (Cano)” and “Gulperîya Zozanan”', ru: 'Две новые песни из альбома «Vegerîn»: «Vegerîn (Cano)» и «Gulperîya Zozanan»' },
+    seoTitle: { ku: 'Stranên nû: “Vegerîn (Cano)” û “Gulperîya Zozanan”', tr: 'Yeni şarkılar: “Vegerîn (Cano)” ve “Gulperîya Zozanan”', en: 'New songs: “Vegerîn (Cano)” and “Gulperîya Zozanan”', ru: 'Новые песни: «Vegerîn (Cano)» и «Gulperîya Zozanan»' },
     body: {
       ku: 'Albûma Azad Bedran “Vegerîn” bi du stranên nû berdewam dike. Di 10ê Mijdara 2026an de strana ku navê xwe dide albûmê, “Vegerîn (Cano)”, li YouTubeê derket. Gotin û muzîk ji Mamoste Sedran in, aranje ji Roni Aran e, derhêner Ozan Kızılkar e.\n\nDi 20ê Mijdarê de jî “Gulperîya Zozanan” derket. Gotinên stranê ji Berîvan Zînzal in, muzîka wê ji Azad Bedran bi xwe ye, aranje ji Serkan Tanık e û derhênerê klîbê Gio Matsukatov e.\n\nHemû stranên albûmê yên ku heta niha derketine li ser rûpela muzîkê ne.',
       tr: 'Azad Bedran’ın “Vegerîn” albümü iki yeni şarkıyla devam ediyor. 10 Kasım 2026’da albüme adını veren “Vegerîn (Cano)” YouTube’da yayımlandı. Söz ve müzik Mamoste Sedran’a, aranje Roni Aran’a ait; yönetmen Ozan Kızılkar.\n\n20 Kasım’da ise “Gulperîya Zozanan” yayımlandı. Sözleri Berîvan Zînzal’a, müziği Azad Bedran’ın kendisine, aranjesi Serkan Tanık’a ait; klibin yönetmeni Gio Matsukatov.\n\nAlbümden şimdiye kadar yayımlanan tüm şarkılar müzik sayfasında.',
