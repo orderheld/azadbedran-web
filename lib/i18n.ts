@@ -48,6 +48,8 @@ export const countries: Record<string, Record<Locale, string>> = {
   IQ: { ku: 'Iraq', tr: 'Irak', en: 'Iraq', ru: 'Ирак' },
 }
 export const countryName = (code: string, l: Locale) => countries[code]?.[l] ?? code
+// Stadt noch nicht bekannt (city leer) → Land als Überschrift
+export const placeName = (c: { city: string; country: string }, l: Locale) => c.city || countryName(c.country, l)
 
 // Quellen der Biografie (abgerufen 29.10.2026)
 export const bioSources = [

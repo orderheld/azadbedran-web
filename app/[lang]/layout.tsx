@@ -16,7 +16,7 @@ import NextShowPopup from '@/components/NextShowPopup'
 import Analytics from '@/components/Analytics'
 import { getConcerts, loadDict } from '@/lib/content'
 import { ArtistJsonLd, daysUntil } from '@/components/sections'
-import { countryName, dateParts } from '@/lib/i18n'
+import { countryName, dateParts, placeName } from '@/lib/i18n'
 import { href } from '@/lib/routes'
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }))
@@ -81,8 +81,8 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
           {next && d && (
             <NextShowPopup
               show={{
-                id: next.id, day: d.day, month: `${d.month} ${d.year}`, weekday: d.weekday, city: next.city,
-                place: `${next.venue ?? t.concerts.venueTba} · ${countryName(next.country, lang)}`, time: next.time,
+                id: next.id, day: d.day, month: `${d.month} ${d.year}`, weekday: d.weekday, city: placeName(next, lang),
+                place: next.city ? `${next.venue ?? t.concerts.venueTba} · ${countryName(next.country, lang)}` : next.venue ?? t.concerts.venueTba, time: next.time,
                 poster: next.poster, ticketUrl: next.ticketUrl, phone: next.phone, countdown: t.concerts.daysLeft(daysUntil(next.date)),
               }}
               infoHref={href(lang, 'concerts')}

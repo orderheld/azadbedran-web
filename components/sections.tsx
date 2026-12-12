@@ -7,7 +7,7 @@ import YouTubeLite from './YouTubeLite'
 import { ChooseButton, PlayButton } from './Player'
 import { CoverImage, ReleaseCard, type ReleaseView } from './Release'
 import { ArrowRight, ArrowUpRight, Phone, Pin, Ticket } from './Icons'
-import { countryName, dateParts, formatDate, type Dict, type Locale } from '@/lib/i18n'
+import { countryName, dateParts, placeName, formatDate, type Dict, type Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
 import { coverUrl } from '@/lib/links'
 import { manager, site, streamingPlatforms, telUrl, whatsappUrl } from '@/lib/site'
@@ -77,7 +77,7 @@ export function NextShow({ c, t, lang, more }: Base & { c: Concert; more?: boole
     <article className="next-show">
       {c.poster && (
         <div className="next-show-poster">
-          <Image src={c.poster} alt={`${t.concerts.poster}: Azad Bedran – ${c.city}`} fill sizes="(max-width: 900px) 80vw, 380px" />
+          <Image src={c.poster} alt={`${t.concerts.poster}: Azad Bedran – ${placeName(c, lang)}`} fill sizes="(max-width: 900px) 80vw, 380px" />
         </div>
       )}
       <div className="next-show-body">
@@ -86,14 +86,14 @@ export function NextShow({ c, t, lang, more }: Base & { c: Concert; more?: boole
           <span className="big-day">{d.day}</span>
           <span><strong>{d.month} {d.year}</strong><br />{d.weekday}{c.time ? ` · ${t.concerts.doors} ${c.time}` : ''}</span>
         </div>
-        <h3 className="display">{c.city}</h3>
+        <h3 className="display">{placeName(c, lang)}</h3>
         <p className="next-show-venue">
-          <Pin size={16} /> {c.venue ?? t.concerts.venueTba}{c.address ? `, ${c.address}` : ''} · {countryName(c.country, lang)}
+          <Pin size={16} /> {c.venue ?? t.concerts.venueTba}{c.address ? `, ${c.address}` : ''}{c.city ? ` · ${countryName(c.country, lang)}` : ''}
         </p>
         <div className="btn-row">
           <ConcertAction c={c} t={t} />
           {c.phone && <span className="muted small">{c.phone}</span>}
-          <ShareButton url={href(lang, 'concerts')} title={`Azad Bedran – ${c.city} · ${formatDate(c.date, lang)}`} label={shareLabels[lang].share} copied={shareLabels[lang].copied} />
+          <ShareButton url={href(lang, 'concerts')} title={`Azad Bedran – ${placeName(c, lang)} · ${formatDate(c.date, lang)}`} label={shareLabels[lang].share} copied={shareLabels[lang].copied} />
           {more && <MoreLink to={href(lang, 'concerts')} label={t.concerts.more} />}
         </div>
       </div>
@@ -113,8 +113,8 @@ export function ConcertList({ concerts, t, lang, past }: Base & { concerts: Conc
               <span className="month">{d.month}<br />{d.year}</span>
             </time>
             <div className="concert-place">
-              <strong>{c.city}</strong>
-              <span>{c.venue ? `${c.venue} · ` : past ? '' : `${t.concerts.venueTba} · `}{countryName(c.country, lang)}</span>
+              <strong>{placeName(c, lang)}</strong>
+              <span>{c.city ? `${c.venue ? `${c.venue} · ` : past ? '' : `${t.concerts.venueTba} · `}${countryName(c.country, lang)}` : c.venue ?? t.concerts.venueTba}</span>
             </div>
             {!past && <div className="concert-action"><ConcertAction c={c} t={t} /></div>}
           </li>
@@ -284,14 +284,14 @@ export function ArtistJsonLd({ upcoming, releases, lang, description }: { upcomi
         })),
         event: upcoming.map((c) => ({
           '@type': 'MusicEvent',
-          name: `Azad Bedran – ${c.city}`,
-          description: `Azad Bedran live${c.venue ? ` – ${c.venue}` : ''}, ${c.city}`,
+          name: `Azad Bedran – ${placeName(c, lang)}`,
+          description: `Azad Bedran live${c.venue ? ` – ${c.venue}` : ''}, ${placeName(c, lang)}`,
           url: `${site.url}/${lang}/concerts`,
           startDate: c.time ? `${c.date}T${c.time}:00${tz[c.country] ?? ''}` : c.date,
           eventStatus: 'https://schema.org/EventScheduled',
           eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
           ...(c.poster ? { image: [abs(c.poster)] } : {}),
-          location: { '@type': 'Place', name: c.venue ?? c.city, address: { '@type': 'PostalAddress', streetAddress: c.address ?? undefined, addressLocality: c.city, addressCountry: c.country } },
+          location: { '@type': 'Place', name: c.venue ?? placeName(c, lang), address: { '@type': 'PostalAddress', streetAddress: c.address ?? undefined, addressLocality: c.city || undefined, addressCountry: c.country } },
           performer: { '@type': 'MusicGroup', ...artist, name: site.name },
           ...(c.ticketUrl ? { offers: { '@type': 'Offer', url: c.ticketUrl, availability: c.soldOut ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' } } : {}),
         })),

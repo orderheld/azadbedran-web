@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { ConcertList, ManagerCard, NextShow, PageHero, SectionHead } from '@/components/sections'
-import { formatDate, isLocale } from '@/lib/i18n'
+import { formatDate, isLocale, placeName } from '@/lib/i18n'
 import { pageMeta } from '@/lib/meta'
 import { seo } from '@/lib/seo'
 import { getConcerts, loadDict } from '@/lib/content'
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/concerts'>
   if (!isLocale(lang)) return {}
   const { upcoming } = await getConcerts()
   const s = seo[lang]
-  const list = upcoming.slice(0, 4).map((c) => `${formatDate(c.date, lang)} ${c.city}`).join(' · ')
+  const list = upcoming.slice(0, 4).map((c) => `${formatDate(c.date, lang)} ${placeName(c, lang)}`).join(' · ')
   const description = list ? `${s.concerts.description} ${s.upcoming}: ${list}.` : s.concertsNone
   return pageMeta(lang, '/concerts', s.concerts.title, description, { url: `/og/concerts-${lang}.jpg`, width: 1200, height: 630, alt: s.concerts.title })
 }
