@@ -97,6 +97,7 @@ export const seedNews: NewsItem[] = [
     id: 6,
     date: '2026-10-31',
     title: { ku: 'Azad Bedran li Hildesheimê ji bo Amedsporê derket ser sahneyê', tr: 'Azad Bedran, Hildesheim’da Amedspor için sahnedeydi', en: 'Azad Bedran on stage in Hildesheim for Amedspor', ru: 'Азад Бедран выступил в Хильдесхайме в поддержку «Амедспора»' },
+    seoTitle: { ku: 'Azad Bedran li Hildesheimê ji bo Amedsporê derket ser sahneyê', tr: 'Azad Bedran, Hildesheim’da Amedspor için sahnedeydi', en: 'Azad Bedran on stage in Hildesheim for Amedspor', ru: 'Азад Бедран в Хильдесхайме: концерт для «Амедспора»' },
     body: {
       ku: 'Azad Bedran di 31ê Cotmeha 2026an de li Hildesheimê, li nêzî Hannoverê, di konsera piştgiriyê ya ji bo Amedsporê de derket ser sahneyê û bi stranên xwe dilê xwe da tîma Amedê.\n\nPiştgiriya Azad ji Amedsporê re ne nû ye: wî berê bi “Aşk Amedspor” û “Amedspor Geliyor” stran ji tîmê re diyarî kirin. Amedsporê bişopînin û piştgiriya xwe bidin – li ser malpera fermî amedspor.com.tr û li Instagramê @amedskofficial.',
       tr: 'Azad Bedran, 31 Ekim 2026’da Hannover yakınlarındaki Hildesheim’da Amedspor’a destek için düzenlenen konserde sahne aldı ve şarkılarıyla Amed takımına desteğini gösterdi.\n\nAzad’ın Amedspor sevgisi yeni değil: “Aşk Amedspor” ve “Amedspor Geliyor” ile takıma şarkılar armağan etti. Amedspor’u takip edin, desteğinizi esirgemeyin – resmi site amedspor.com.tr ve Instagram’da @amedskofficial.',
