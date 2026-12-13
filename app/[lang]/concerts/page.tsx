@@ -13,8 +13,16 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/concerts'>
   if (!isLocale(lang)) return {}
   const { upcoming } = await getConcerts()
   const s = seo[lang]
-  const list = upcoming.slice(0, 4).map((c) => `${formatDate(c.date, lang)} ${placeName(c, lang)}`).join(' · ')
-  const description = list ? `${s.concerts.description} ${s.upcoming}: ${list}.` : s.concertsNone
+  // Add upcoming shows only while the description stays within 160 characters (SEO snippet length).
+  let description = s.concertsNone
+  const items: string[] = []
+  for (const c of upcoming.slice(0, 4)) {
+    const next = [...items, `${formatDate(c.date, lang)} ${placeName(c, lang)}`]
+    const text = `${s.concerts.description} ${s.upcoming}: ${next.join(' · ')}.`
+    if (text.length > 160 && items.length) break
+    items.push(next[next.length - 1])
+    description = text
+  }
   return pageMeta(lang, '/concerts', s.concerts.title, description, { url: `/og/concerts-${lang}.jpg`, width: 1200, height: 630, alt: s.concerts.title })
 }
 
