@@ -307,20 +307,22 @@ const creditLine = (tr: AlbumTrack, lang: Locale) => tr.credits.map((c) => `${al
 export function AlbumSpotlight({ t, lang, eager }: Base & { eager?: boolean }) {
   const a = albumText[lang]
   const latest = latestAlbumTrack()
+  const full = vegerin.fullAlbum
+  const main = full ? { id: full.youtube, title: `Azad Bedran – ${vegerin.title} (${a.fullLabel})` } : { id: latest.youtube, title: `Azad Bedran – ${latest.title}` }
   return (
     <div className="vegerin" id="vegerin">
       <div className="vegerin-media">
-        <YouTubeLite id={latest.youtube} title={`Azad Bedran – ${latest.title}`} playLabel={a.play} poster={`/images/vegerin/${latest.youtube}.jpg`} eager={eager} />
+        <YouTubeLite id={main.id} title={main.title} playLabel={a.play} poster={`/images/vegerin/${main.id}.jpg`} eager={eager} />
       </div>
       <div className="vegerin-body">
-        <p className="eyebrow">{a.kicker} · {vegerin.year} <span className="pill">{a.newSingle}: {latest.title}</span></p>
+        <p className="eyebrow">{a.kicker} · {vegerin.year} <span className="pill">{full ? a.fullLabel : `${a.newSingle}: ${latest.title}`}</span></p>
         <h2 className="display xl">{vegerin.title}</h2>
-        <p className="lead">{a.lead(latest.title, latest.n)}</p>
-        <p className="vt-credit">{creditLine(latest, lang)}</p>
-        <h3 className="vegerin-sub">{a.released} · {vegerin.tracks.length}</h3>
+        <p className="lead">{full ? a.leadFull(vegerin.tracks.length) : a.lead(latest.title, latest.n)}</p>
+        {!full && <p className="vt-credit">{creditLine(latest, lang)}</p>}
+        <h3 className="vegerin-sub">{full ? a.tracklist : a.released} · {vegerin.tracks.length}</h3>
         <ol className="vegerin-tracks">
           {[...vegerin.tracks].sort((x, y) => x.n - y.n).map((tr) => (
-            <li key={tr.n} className={tr === latest ? 'is-new' : undefined}>
+            <li key={tr.n} className={!full && tr === latest ? 'is-new' : undefined}>
               <a href={youtubeUrl(tr.youtube)} target="_blank" rel="noopener" title={`${a.watch}: ${tr.title}`}>
                 <span className="vt-n">{String(tr.n).padStart(2, '0')}</span>
                 <span className="vt-main">
@@ -336,7 +338,7 @@ export function AlbumSpotlight({ t, lang, eager }: Base & { eager?: boolean }) {
           ))}
         </ol>
         <div className="btn-row">
-          <a className="btn btn-primary" href={youtubeUrl(latest.youtube)} target="_blank" rel="noopener"><BrandIcon id="youtube" size={18} mono /> {a.watch}</a>
+          <a className="btn btn-primary" href={youtubeUrl(main.id)} target="_blank" rel="noopener"><BrandIcon id="youtube" size={18} mono /> {full ? a.watchFull : a.watch}</a>
           <a className="btn btn-ghost" href={site.youtubeSubscribeUrl} target="_blank" rel="noopener">{t.videos.subscribe} <ArrowUpRight size={14} /></a>
         </div>
       </div>
