@@ -9,6 +9,7 @@ import { site } from '@/lib/site'
 import ShareButton from '@/components/ShareButton'
 import { href } from '@/lib/routes'
 import { getNews, getNewsItem, loadDict } from '@/lib/content'
+import { abs, breadcrumbLd, ldJson, personRef } from '@/lib/structured'
 
 export const revalidate = 300
 export const dynamicParams = true
@@ -42,7 +43,7 @@ export default async function NewsArticle({ params }: PageProps<'/[lang]/news/[i
         <p className="eyebrow article-date">{formatDate(item.date, lang)}</p>
         <h1 className="display">{item.title[lang]}</h1>
         {item.image && <div className="article-media">
-          <Image src={item.image} alt="" fill sizes="(max-width: 900px) 100vw, 640px" priority />
+          <Image src={item.image} alt={item.title[lang]} fill sizes="(max-width: 900px) 100vw, 640px" priority />
         </div>}
         <div className="article-body">
           {item.body[lang].split(/\n\n+/).map((p, i) => <p key={i}>{p}</p>)}
@@ -51,17 +52,25 @@ export default async function NewsArticle({ params }: PageProps<'/[lang]/news/[i
           {item.link && <a className="btn btn-primary" href={item.link} target="_blank" rel="noopener">{t.news.read} <ArrowUpRight size={14} /></a>}
           <ShareButton url={`/${lang}/news/${id}`} title={item.title[lang]} label={shareLabels[lang].share} copied={shareLabels[lang].copied} />
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({
           '@context': 'https://schema.org',
-          '@type': 'NewsArticle',
-          headline: item.title[lang],
-          datePublished: item.date,
-          inLanguage: lang,
-          mainEntityOfPage: `${site.url}/${lang}/news/${id}`,
-          ...(item.image ? { image: [item.image.startsWith('http') ? item.image : `${site.url}${item.image}`] } : {}),
-          author: { '@type': 'MusicGroup', '@id': `${site.url}/#artist`, name: site.name },
-          publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/icon-512.png` } },
-        }).replace(/</g, '\\u003c') }} />
+          '@graph': [
+            {
+              '@type': 'NewsArticle',
+              headline: item.seoTitle?.[lang] ?? item.title[lang],
+              datePublished: item.date,
+              dateModified: item.date,
+              inLanguage: lang,
+              url: `${site.url}/${lang}/news/${id}`,
+              mainEntityOfPage: `${site.url}/${lang}/news/${id}`,
+              image: [abs(item.image ?? `/og/${lang}.jpg`)],
+              author: { '@type': 'Person', ...personRef, name: site.name, url: `${site.url}/${lang}` },
+              publisher: { '@type': 'Organization', name: site.name, url: site.url, logo: { '@type': 'ImageObject', url: `${site.url}/icon-512.png` } },
+              about: personRef,
+            },
+            breadcrumbLd(lang, [{ name: t.nav.news, path: href(lang, 'news') }, { name: item.seoTitle?.[lang] ?? item.title[lang], path: `${href(lang, 'news')}/${id}` }]),
+          ],
+        }) }} />
       </div>
     </main>
   )

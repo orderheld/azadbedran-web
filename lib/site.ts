@@ -17,6 +17,9 @@ export const site = {
     { id: 'x', label: 'X', handle: '@azadbedran', url: 'https://x.com/azadbedran' },
   ],
 
+  // Weitere offizielle Profile für Googles Knowledge Panel (sameAs), z. B. Wikidata, MusicBrainz – erst eintragen, wenn angelegt
+  profiles: [] as string[],
+
   youtubeSubscribeUrl: 'https://www.youtube.com/@Azadbedranoffical?sub_confirmation=1',
 }
 

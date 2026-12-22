@@ -35,7 +35,8 @@ export async function proxy(request: NextRequest) {
   if (match || soon) return
   // Erste Sprache ist immer Kurmancî
   request.nextUrl.pathname = `/${locales[0]}${pathname === '/' ? '' : pathname}`
-  return NextResponse.redirect(request.nextUrl)
+  // Dauerhaft (308): Google soll /ku als Hauptadresse übernehmen
+  return NextResponse.redirect(request.nextUrl, 308)
 }
 
 export const config = {

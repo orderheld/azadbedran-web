@@ -14,7 +14,10 @@ import { manager, site, streamingPlatforms, telUrl, whatsappUrl } from '@/lib/si
 import type { Concert, NewsItem } from '@/lib/seed'
 import type { Video } from '@/lib/videos'
 import type { Release } from '@/lib/music'
-import { albumText, latestAlbumTrack, vegerin, youtubeUrl, type AlbumTrack } from '@/lib/album'
+import { albumHref, albumText, latestAlbumTrack, songHref, vegerin, youtubeUrl, type AlbumTrack } from '@/lib/album'
+import { abs, artistRef, eventLd, ldJson, personRef } from '@/lib/structured'
+import { concertHref, hasPage } from '@/lib/concert-pages'
+import { fmtLength } from '@/lib/pages-text'
 
 type Base = { t: Dict; lang: Locale }
 
@@ -46,7 +49,7 @@ export function PageHero({ kicker, title, lead, image, position = '50% 30%' }: {
     <section className={`page-hero${image ? ' has-image' : ''}`}>
       {image && (
         <div className="page-hero-img" aria-hidden>
-          <Image src={image} alt="" fill priority sizes="100vw" style={{ objectPosition: position }} />
+          <Image src={image} alt="" fill priority fetchPriority="high" sizes="100vw" style={{ objectPosition: position }} />
         </div>
       )}
       <div className="container">
@@ -70,7 +73,7 @@ export function ConcertAction({ c, t }: { c: Concert; t: Dict }) {
   return <span className="tag">{t.concerts.ticketsSoon}</span>
 }
 
-export function NextShow({ c, t, lang, more }: Base & { c: Concert; more?: boolean }) {
+export function NextShow({ c, t, lang, more, detail }: Base & { c: Concert; more?: boolean; detail?: boolean }) {
   const d = dateParts(c.date, lang)
   const left = daysUntil(c.date)
   return (
@@ -86,14 +89,15 @@ export function NextShow({ c, t, lang, more }: Base & { c: Concert; more?: boole
           <span className="big-day">{d.day}</span>
           <span><strong>{d.month} {d.year}</strong><br />{d.weekday}{c.time ? ` · ${t.concerts.doors} ${c.time}` : ''}</span>
         </div>
-        <h3 className="display">{placeName(c, lang)}</h3>
+        <h3 className="display">{hasPage(c) ? <Link href={concertHref(lang, c)}>{placeName(c, lang)}</Link> : placeName(c, lang)}</h3>
         <p className="next-show-venue">
           <Pin size={16} /> {c.venue ?? t.concerts.venueTba}{c.address ? `, ${c.address}` : ''}{c.city ? ` · ${countryName(c.country, lang)}` : ''}
         </p>
         <div className="btn-row">
           <ConcertAction c={c} t={t} />
           {c.phone && <span className="muted small">{c.phone}</span>}
-          <ShareButton url={href(lang, 'concerts')} title={`Azad Bedran – ${placeName(c, lang)} · ${formatDate(c.date, lang)}`} label={shareLabels[lang].share} copied={shareLabels[lang].copied} />
+          <ShareButton url={concertHref(lang, c)} title={`Azad Bedran – ${placeName(c, lang)} · ${formatDate(c.date, lang)}`} label={shareLabels[lang].share} copied={shareLabels[lang].copied} />
+          {hasPage(c) && !detail && <MoreLink to={concertHref(lang, c)} label={t.concerts.info} />}
           {more && <MoreLink to={href(lang, 'concerts')} label={t.concerts.more} />}
         </div>
       </div>
@@ -113,7 +117,7 @@ export function ConcertList({ concerts, t, lang, past }: Base & { concerts: Conc
               <span className="month">{d.month}<br />{d.year}</span>
             </time>
             <div className="concert-place">
-              <strong>{placeName(c, lang)}</strong>
+              <strong>{hasPage(c) ? <Link href={concertHref(lang, c)}>{placeName(c, lang)}</Link> : placeName(c, lang)}</strong>
               <span>{c.city ? `${c.venue ? `${c.venue} · ` : past ? '' : `${t.concerts.venueTba} · `}${countryName(c.country, lang)}` : c.venue ?? t.concerts.venueTba}</span>
             </div>
             {!past && <div className="concert-action"><ConcertAction c={c} t={t} /></div>}
@@ -167,12 +171,15 @@ export function PlatformStrip({ t }: { t: Dict }) {
   )
 }
 
+// Eigene Vorschaubilder (public/images/vegerin) laden schneller als die von YouTube
+const localPosters = new Set([...vegerin.tracks.map((x) => x.youtube), ...(vegerin.fullAlbum ? [vegerin.fullAlbum.youtube] : [])])
+
 export function VideoGrid({ videos, t, lang, feature = true }: Base & { videos: Video[]; feature?: boolean }) {
   return (
     <div className={`video-grid${feature ? ' has-feature' : ''}`}>
       {videos.map((v, i) => (
         <figure key={v.id} className="video">
-          <YouTubeLite id={v.id} title={v.title} playLabel={t.videos.play} eager={i === 0} />
+          <YouTubeLite id={v.id} title={v.title} playLabel={t.videos.play} eager={i === 0} poster={localPosters.has(v.id) ? `/images/vegerin/${v.id}.jpg` : undefined} />
           <figcaption>
             <strong>{v.title}</strong>
             {v.date && <span>{formatDate(v.date, lang)}{v.views ? ` · ${new Intl.NumberFormat(lang === 'ku' ? 'tr' : lang).format(v.views)} ${t.videos.views}` : ''}</span>}
@@ -245,12 +252,9 @@ export function SocialList({ t }: { t: Dict }) {
   )
 }
 
-// Zeitzone der Konzertorte (Winterzeit), damit Google die Uhrzeit richtig anzeigt
-const tz: Record<string, string> = { TR: '+03:00', RU: '+03:00', FR: '+01:00', DE: '+01:00', CH: '+01:00', AT: '+01:00', NL: '+01:00', BE: '+01:00', SE: '+01:00', GB: '+00:00' }
 
 export function ArtistJsonLd({ upcoming, releases, lang, description }: { upcoming: Concert[]; releases: Release[]; lang: Locale; description: string }) {
-  const abs = (u: string) => (u.startsWith('http') ? u : `${site.url}${u}`)
-  const artist = { '@id': `${site.url}/#artist` }
+  const sameAs = [...site.socials.map((s) => s.url), ...streamingPlatforms().map((p) => p.url), ...site.profiles]
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -259,46 +263,57 @@ export function ArtistJsonLd({ upcoming, releases, lang, description }: { upcomi
         '@id': `${site.url}/#website`,
         url: site.url,
         name: site.name,
+        alternateName: ['azadbedran.com', 'Азад Бедран'],
         inLanguage: ['ku', 'tr', 'en', 'ru'],
-        publisher: artist,
+        publisher: personRef,
+      },
+      {
+        // Die Person (für Googles Knowledge Panel): Daten laut Biografie-Quellen (lib/i18n.ts, bioSources)
+        '@type': 'Person',
+        ...personRef,
+        name: site.name,
+        alternateName: 'Азад Бедран',
+        url: `${site.url}/${lang}`,
+        mainEntityOfPage: `${site.url}/${lang}/biography`,
+        description,
+        image: [abs('/images/azad-portrait-close.jpg'), abs(`/og/${lang}.jpg`)],
+        birthDate: '1993-02-02',
+        birthPlace: { '@type': 'Place', name: 'Siverek, Şanlıurfa', address: { '@type': 'PostalAddress', addressLocality: 'Siverek', addressRegion: 'Şanlıurfa', addressCountry: 'TR' } },
+        homeLocation: { '@type': 'Place', name: 'Diyarbakır (Amed)', address: { '@type': 'PostalAddress', addressLocality: 'Diyarbakır', addressCountry: 'TR' } },
+        jobTitle: 'Singer, songwriter and saz player',
+        knowsLanguage: ['ku', 'tr'],
+        memberOf: artistRef,
+        sameAs,
       },
       {
         '@type': 'MusicGroup',
-        ...artist,
+        ...artistRef,
         name: site.name,
         alternateName: 'Азад Бедран',
         url: `${site.url}/${lang}`,
         description,
         image: [abs(`/og/${lang}.jpg`), abs('/images/azad-portrait-close.jpg')],
         genre: ['Kurdish music', 'Kurdish folk', 'Dengbêj'],
+        member: personRef,
         foundingLocation: { '@type': 'Place', name: 'Diyarbakır (Amed)', address: { '@type': 'PostalAddress', addressCountry: 'TR' } },
-        sameAs: [...site.socials.map((s) => s.url), ...streamingPlatforms().map((p) => p.url)],
-        album: releases.filter((r) => r.type !== 'single').map((r) => ({
-          '@type': 'MusicAlbum',
-          name: r.title,
-          datePublished: r.date,
-          url: r.appleUrl,
-          image: coverUrl(r.art, 600),
-          numTracks: r.tracks,
-          byArtist: artist,
-        })),
-        event: upcoming.map((c) => ({
-          '@type': 'MusicEvent',
-          name: `Azad Bedran – ${placeName(c, lang)}`,
-          description: `Azad Bedran live${c.venue ? ` – ${c.venue}` : ''}, ${placeName(c, lang)}`,
-          url: `${site.url}/${lang}/concerts`,
-          startDate: c.time ? `${c.date}T${c.time}:00${tz[c.country] ?? ''}` : c.date,
-          eventStatus: 'https://schema.org/EventScheduled',
-          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-          ...(c.poster ? { image: [abs(c.poster)] } : {}),
-          location: { '@type': 'Place', name: c.venue ?? placeName(c, lang), address: { '@type': 'PostalAddress', streetAddress: c.address ?? undefined, addressLocality: c.city || undefined, addressCountry: c.country } },
-          performer: { '@type': 'MusicGroup', ...artist, name: site.name },
-          ...(c.ticketUrl ? { offers: { '@type': 'Offer', url: c.ticketUrl, availability: c.soldOut ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock' } } : {}),
-        })),
+        sameAs,
+        album: [
+          { '@type': 'MusicAlbum', name: vegerin.title, url: `${site.url}${albumHref(lang)}`, datePublished: vegerin.releaseDate, numTracks: vegerin.tracks.length, image: abs(`/images/vegerin/${vegerin.fullAlbum?.youtube ?? vegerin.tracks[5].youtube}.jpg`), byArtist: artistRef },
+          ...releases.filter((r) => r.type !== 'single' && r.title !== vegerin.title).map((r) => ({
+            '@type': 'MusicAlbum',
+            name: r.title,
+            datePublished: r.date,
+            url: r.appleUrl,
+            image: coverUrl(r.art, 600),
+            numTracks: r.tracks,
+            byArtist: artistRef,
+          })),
+        ],
+        event: upcoming.map((c) => eventLd(c, lang)),
       },
     ],
   }
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(data) }} />
 }
 
 const creditLine = (tr: AlbumTrack, lang: Locale) => tr.credits.map((c) => `${albumText[lang].roles[c.role]}: ${c.name}`).join(' · ')
@@ -323,7 +338,7 @@ export function AlbumSpotlight({ t, lang, eager }: Base & { eager?: boolean }) {
         <ol className="vegerin-tracks">
           {[...vegerin.tracks].sort((x, y) => x.n - y.n).map((tr) => (
             <li key={tr.n} className={!full && tr === latest ? 'is-new' : undefined}>
-              <a href={youtubeUrl(tr.youtube)} target="_blank" rel="noopener" title={`${a.watch}: ${tr.title}`}>
+              <Link href={songHref(lang, tr)}>
                 <span className="vt-n">{String(tr.n).padStart(2, '0')}</span>
                 <span className="vt-main">
                   <span className="vt-title">{tr.title}</span>
@@ -331,15 +346,15 @@ export function AlbumSpotlight({ t, lang, eager }: Base & { eager?: boolean }) {
                 </span>
                 <span className="vt-side">
                   <time dateTime={tr.date}>{formatDate(tr.date, lang)}</time>
-                  <span className="vt-yt"><BrandIcon id="youtube" size={16} mono /> <ArrowUpRight size={14} /></span>
+                  <span className="vt-yt">{fmtLength(tr.ms)} <ArrowRight size={14} /></span>
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ol>
         <div className="btn-row">
           <a className="btn btn-primary" href={youtubeUrl(main.id)} target="_blank" rel="noopener"><BrandIcon id="youtube" size={18} mono /> {full ? a.watchFull : a.watch}</a>
-          <a className="btn btn-ghost" href={site.youtubeSubscribeUrl} target="_blank" rel="noopener">{t.videos.subscribe} <ArrowUpRight size={14} /></a>
+          <Link className="btn btn-ghost" href={albumHref(lang)}>{a.details} <ArrowRight size={14} /></Link>
         </div>
       </div>
     </div>
