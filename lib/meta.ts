@@ -9,7 +9,7 @@ type Image = { url: string; width?: number; height?: number; alt?: string }
 export function pageMeta(lang: Locale, path: string, title: string, description?: string, image?: Image, type: 'website' | 'article' = 'website'): Metadata {
   const images = [image ?? ogImage(lang)]
   // Kein doppeltes „Azad Bedran“, wenn der Titel den Namen schon enthält (z. B. News)
-  const full = title.includes(site.name) ? title : `${title} – ${site.name}`
+  const full = title.includes(site.name) || title.includes('Бедран') ? title : `${title} – ${site.name}`
   return {
     title: { absolute: full },
     description,

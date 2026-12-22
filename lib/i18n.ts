@@ -151,7 +151,7 @@ const ku = {
     facts: [
       { value: '1993', label: 'Li Sêwregê hatiye dinyayê' },
       { value: '2016', label: 'Albûma yekem' },
-      { value: '4', label: 'Albûm' },
+      { value: '5', label: 'Albûm' },
       { value: '50+', label: 'Berhem li ser platforman' },
     ],
     sections: [
@@ -192,6 +192,12 @@ const ku = {
           'Azad Bedran li Amed, Stenbol, Adana, Bursa, Êlih, Sêrt û Îzmîrê konser dane; li derveyî welat jî li Ewropa, Rûsya, Ermenistan û Qazaxistanê derketiye ser sahneyê. Di Newroza 2025an de li Erdîşa Wanê û li Colemêrgê stran gotin, û di 14ê Berfanbara 2025an de li Kolnê (Almanya) di salona Sartoryê de konser da. Di Tîrmeha 2026an de albûma zindî Evîna Azad (Live) bi 13 stranan derket. Di Mijdara 2026an de li Sankt Petersburg, Parîs, Reims û Kielê derket ser sahneyê.',
         ],
       },
+      {
+        h: 'Albûma nû: Vegerîn',
+        p: [
+          'Di payîza 2026an de albûma nû Vegerîn stran bi stran li YouTubeê derket: ji “Şam Şekire” (8ê Cotmehê) heta “Gulperîya Zozanan” (20ê Mijdarê). Di 22yê Mijdara 2026an de albûm bi şeş stranan li ser hemû platforman derket, û ji 15ê Berfanbarê ve albûma temam bi yek vîdyoyê li YouTubeê ye. Muzîka “Ax Welat” û “Gulperîya Zozanan” ji Azad Bedran bi xwe ye; gotinên herduyan ji Berîvan Zînzal in.',
+        ],
+      },
     ],
     timelineTitle: 'Rêwîtî',
     timeline: [
@@ -201,7 +207,7 @@ const ku = {
       { year: '2019', text: '“Zindan” û “Ez Nisêbin Tu Qamişlo” digihîjin mîlyonan' },
       { year: '2023', text: 'Albûmên Evîna Azad û Paytexta Evînê' },
       { year: '2025', text: 'Newroz li Erdîş û Colemêrgê; konser li Êlih, Sêrt, Bursa, Adana, Stenbol û Kolnê' },
-      { year: '2026', text: 'Evîna Azad (Live) û konser li Rûsya, Fransa û Almanyayê' },
+      { year: '2026', text: 'Evîna Azad (Live), albûma Vegerîn û konser li Rûsya, Fransa û Almanyayê' },
     ],
     quote: 'Huner lêgerîna rastiyê ye.',
     sources: 'Çavkanî',
@@ -309,7 +315,7 @@ const tr: Dict = {
     facts: [
       { value: '1993', label: 'Siverek’te doğdu' },
       { value: '2016', label: 'İlk albüm' },
-      { value: '4', label: 'Albüm' },
+      { value: '5', label: 'Albüm' },
       { value: '50+', label: 'Dijital yayın' },
     ],
     sections: [
@@ -350,6 +356,12 @@ const tr: Dict = {
           'Diyarbakır, İstanbul, Adana, Bursa, Batman, Siirt ve İzmir’de konserler verdi; yurt dışında Avrupa, Rusya, Ermenistan ve Kazakistan’da sahneye çıktı. Newroz 2025’te Van Erciş ve Hakkari’de sahne aldı; 14 Aralık 2025’te Köln’de (Almanya) Sartory salonunda konser verdi. Temmuz 2026’da 13 şarkılık canlı albümü Evîna Azad (Live) yayımlandı. Kasım 2026’da St. Petersburg, Paris, Reims ve Kiel’de sahne aldı.',
         ],
       },
+      {
+        h: 'Yeni albüm: Vegerîn',
+        p: [
+          '2026 sonbaharında yeni albüm Vegerîn şarkı şarkı YouTube’da yayımlandı: “Şam Şekire”den (8 Ekim) “Gulperîya Zozanan”a (20 Kasım) kadar. 22 Kasım 2026’da altı şarkılık albüm tüm platformlarda çıktı; 15 Aralık’tan beri albümün tamamı tek video olarak YouTube’da. “Ax Welat” ve “Gulperîya Zozanan”ın müziği Azad Bedran’ın kendisine, sözleri Berîvan Zînzal’a ait.',
+        ],
+      },
     ],
     timelineTitle: 'Yolculuk',
     timeline: [
@@ -359,7 +371,7 @@ const tr: Dict = {
       { year: '2019', text: '“Zindan” ve “Ez Nisêbin Tu Qamişlo” milyonlara ulaştı' },
       { year: '2023', text: 'Evîna Azad ve Paytexta Evînê albümleri' },
       { year: '2025', text: 'Erciş ve Hakkari’de Newroz; Batman, Siirt, Bursa, Adana, İstanbul ve Köln konserleri' },
-      { year: '2026', text: 'Evîna Azad (Live) ve Rusya, Fransa, Almanya konserleri' },
+      { year: '2026', text: 'Evîna Azad (Live), Vegerîn albümü ve Rusya, Fransa, Almanya konserleri' },
     ],
     quote: 'Sanat hakikatin arayışıdır.',
     sources: 'Kaynaklar',
@@ -465,7 +477,7 @@ const en: Dict = {
     facts: [
       { value: '1993', label: 'Born in Siverek' },
       { value: '2016', label: 'Debut album' },
-      { value: '4', label: 'Albums' },
+      { value: '5', label: 'Albums' },
       { value: '50+', label: 'Releases' },
     ],
     sections: [
@@ -506,6 +518,12 @@ const en: Dict = {
           'Azad Bedran has played concerts in Diyarbakır, Istanbul, Adana, Bursa, Batman, Siirt and İzmir, and has performed abroad in Europe, Russia, Armenia and Kazakhstan. At Newroz 2025 he sang in Erciş (Van) and Hakkari, and on 14 December 2025 he played the Sartory hall in Cologne, Germany. In July 2026 he released the 13-track live album Evîna Azad (Live). In November 2026 he played St. Petersburg, Paris, Reims and Kiel.',
         ],
       },
+      {
+        h: 'New album: Vegerîn',
+        p: [
+          'In autumn 2026 the new album Vegerîn was released song by song on YouTube, from “Şam Şekire” (8 October) to “Gulperîya Zozanan” (20 November). On 22 November 2026 the six-song album came out on all platforms, and since 15 December the full album has been on YouTube as a single video. Azad Bedran wrote the music for “Ax Welat” and “Gulperîya Zozanan” himself; the lyrics of both are by Berîvan Zînzal.',
+        ],
+      },
     ],
     timelineTitle: 'Journey',
     timeline: [
@@ -515,7 +533,7 @@ const en: Dict = {
       { year: '2019', text: '“Zindan” and “Ez Nisêbin Tu Qamişlo” reach millions' },
       { year: '2023', text: 'Albums Evîna Azad and Paytexta Evînê' },
       { year: '2025', text: 'Newroz in Erciş and Hakkari; concerts in Batman, Siirt, Bursa, Adana, Istanbul and Cologne' },
-      { year: '2026', text: 'Evîna Azad (Live) and shows in Russia, France and Germany' },
+      { year: '2026', text: 'Evîna Azad (Live), the album Vegerîn and shows in Russia, France and Germany' },
     ],
     quote: 'Art is the search for truth.',
     sources: 'Sources',
@@ -621,7 +639,7 @@ const ru: Dict = {
     facts: [
       { value: '1993', label: 'Родился в Сивереке' },
       { value: '2016', label: 'Дебютный альбом' },
-      { value: '4', label: 'Альбома' },
+      { value: '5', label: 'Альбомов' },
       { value: '50+', label: 'Релизов' },
     ],
     sections: [
@@ -662,6 +680,12 @@ const ru: Dict = {
           'Азад Бедран выступал в Диярбакыре, Стамбуле, Адане, Бурсе, Батмане, Сиирте и Измире, а за рубежом – в Европе, России, Армении и Казахстане. На Новруз 2025 года он пел в Эрджише (Ван) и Хаккари, а 14 декабря 2025 года дал концерт в зале Sartory в Кёльне (Германия). В июле 2026 года вышел концертный альбом Evîna Azad (Live) из 13 песен. В ноябре 2026 года он выступил в Санкт-Петербурге, Париже, Реймсе и Киле.',
         ],
       },
+      {
+        h: 'Новый альбом: Vegerîn',
+        p: [
+          'Осенью 2026 года новый альбом Vegerîn выходил на YouTube песня за песней – от «Şam Şekire» (8 октября) до «Gulperîya Zozanan» (20 ноября). 22 ноября 2026 года альбом из шести песен вышел на всех платформах, а с 15 декабря весь альбом одним видео доступен на YouTube. Музыку к «Ax Welat» и «Gulperîya Zozanan» написал сам Азад Бедран, слова обеих песен – Берыван Зинзал.',
+        ],
+      },
     ],
     timelineTitle: 'Путь',
     timeline: [
@@ -671,7 +695,7 @@ const ru: Dict = {
       { year: '2019', text: '«Zindan» и «Ez Nisêbin Tu Qamişlo» – миллионы просмотров' },
       { year: '2023', text: 'Альбомы Evîna Azad и Paytexta Evînê' },
       { year: '2025', text: 'Новруз в Эрджише и Хаккари; концерты в Батмане, Сиирте, Бурсе, Адане, Стамбуле и Кёльне' },
-      { year: '2026', text: 'Evîna Azad (Live) и концерты в России, Франции и Германии' },
+      { year: '2026', text: 'Evîna Azad (Live), альбом Vegerîn и концерты в России, Франции и Германии' },
     ],
     quote: 'Искусство – это поиск истины.',
     sources: 'Источники',

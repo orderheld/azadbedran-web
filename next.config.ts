@@ -14,7 +14,8 @@ const assetCache = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Gestaltete 404-Seite auch für Adressen, die zu keiner Route passen
-  experimental: { globalNotFound: true },
+  // CSS direkt ins HTML: kein render-blockierender CSS-Abruf (schnellere erste Anzeige auf dem Handy)
+  experimental: { globalNotFound: true, inlineCss: true },
   // Schema für „Datenbank einrichten“ im Admin-Bereich mitliefern
   outputFileTracingIncludes: { '/admin/**': ['./db/schema.sql'] },
   images: {

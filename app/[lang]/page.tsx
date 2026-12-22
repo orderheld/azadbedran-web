@@ -9,6 +9,7 @@ import {
 } from '@/components/sections'
 import { dateParts, isLocale, placeName } from '@/lib/i18n'
 import { href } from '@/lib/routes'
+import { concertHref } from '@/lib/concert-pages'
 import { images, site } from '@/lib/site'
 import { getConcerts, getNews, loadDict } from '@/lib/content'
 import { getDiscography } from '@/lib/music'
@@ -34,7 +35,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
 
       <section className="hero">
         <div className="hero-img" aria-hidden>
-          <Image src={images.hero.src} alt="" fill priority quality={82} sizes="100vw" />
+          <Image src={images.hero.src} alt="" fill priority fetchPriority="high" sizes="100vw" />
         </div>
         <div className="container hero-inner">
           <p className="eyebrow hero-kicker">{t.hero.kicker}</p>
@@ -47,7 +48,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           </div>
         </div>
         {next && (
-          <Link href={href(lang, 'concerts')} className="hero-next">
+          <Link href={concertHref(lang, next)} className="hero-next">
             <span className="eyebrow">{t.hero.nextShow}</span>
             <span className="hero-next-main">{dateParts(next.date, lang).day} {dateParts(next.date, lang).month} · {placeName(next, lang)}</span>
             <span className="pill">{t.concerts.daysLeft(daysUntil(next.date))}</span>

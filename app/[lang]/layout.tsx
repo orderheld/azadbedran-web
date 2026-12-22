@@ -17,7 +17,7 @@ import Analytics from '@/components/Analytics'
 import { getConcerts, loadDict } from '@/lib/content'
 import { ArtistJsonLd, daysUntil } from '@/components/sections'
 import { countryName, dateParts, placeName } from '@/lib/i18n'
-import { href } from '@/lib/routes'
+import { concertHref } from '@/lib/concert-pages'
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }))
 export const dynamicParams = false
@@ -85,7 +85,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
                 place: next.city ? `${next.venue ?? t.concerts.venueTba} · ${countryName(next.country, lang)}` : next.venue ?? t.concerts.venueTba, time: next.time,
                 poster: next.poster, ticketUrl: next.ticketUrl, phone: next.phone, countdown: t.concerts.daysLeft(daysUntil(next.date)),
               }}
-              infoHref={href(lang, 'concerts')}
+              infoHref={concertHref(lang, next)}
               t={{ next: t.concerts.next, tickets: t.concerts.tickets, reserve: t.concerts.reserve, ticketsSoon: t.concerts.ticketsSoon, info: t.concerts.info, close: t.close, doors: t.concerts.doors }}
             />
           )}
