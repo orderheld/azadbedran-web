@@ -668,3 +668,8 @@ html.menu-open .mini-player, html.menu-open .show-pop { display: none; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq summary:hover { color: var(--glow); }
 .faq details p { margin: 0 4px 20px; color: var(--text); line-height: 1.8; }
+
+/* Tap-Flächen ≥ 44 px für Links in Faktenlisten, Brotkrumen und Konzerttiteln (Prüfung 23.12.2026) */
+.detail-facts dd a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+.crumbs a { min-width: 44px; }
+.concert-place strong a, h3.display > a[href*="/concerts/"] { display: inline-block; padding-block: 8px; margin-block: -8px; }
