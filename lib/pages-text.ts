@@ -84,7 +84,7 @@ export const albumPage: Record<Locale, AlbumPageText> = {
   },
   ru: {
     title: 'Vegerîn – альбом Азада Бедрана (2026): песни и клипы',
-    description: 'Альбом Азада Бедрана «Vegerîn» (2026): 6 песен – от «Şam Şekire» до «Gulperîya Zozanan». Авторы слов и музыки, аранжировка, клипы, Spotify, Apple Music и YouTube.',
+    description: 'Альбом Азада Бедрана «Vegerîn» (2026): 6 песен – от «Şam Şekire» до «Gulperîya Zozanan». Авторы, аранжировка, клипы, Spotify, Apple Music и YouTube.',
     kicker: 'Альбом · 2026',
     intro: [
       'Vegerîn – альбом Азада Бедрана 2026 года. Шесть его песен с 8 октября по 20 ноября 2026 года выходили одна за другой как официальные клипы на YouTube-канале Азада Бедрана. 22 ноября альбом вышел на Spotify, Apple Music, Deezer и других платформах, а с 15 декабря 2026 года весь альбом одним видео доступен на YouTube.',
@@ -128,7 +128,7 @@ export const songPage: Record<Locale, SongText> = {
   },
   tr: {
     title: (s) => `${s.title} – Azad Bedran | Şarkı ve Klip`,
-    description: (s) => `“${s.title}”, Azad Bedran’ın “Vegerîn” (2026) albümünün ${s.n}. şarkısı. Söz & müzik: ${by(s, ['both', 'lyrics', 'music'])}. Resmî klip, Spotify, Apple Music ve YouTube.`,
+    description: (s) => `“${s.title}”, Azad Bedran’ın “Vegerîn” (2026) albümünün ${s.n}. şarkısı. Söz & müzik: ${by(s, ['both', 'lyrics', 'music'])}. Resmî klip ve dinleme linkleri.`,
     kicker: (n) => `Vegerîn · ${n}. şarkı`,
     intro: (s) => `“${s.title}”, Azad Bedran’ın “Vegerîn” albümünün ${s.n}. şarkısı. Resmî klip ${formatDate(s.date, 'tr')} tarihinde Azad Bedran’ın YouTube kanalında yayımlandı${s.director ? `; klibin yönetmeni ${s.director}` : ''}. Şarkı, 22 Kasım 2026’dan beri albümle birlikte tüm platformlarda.`,
     facts: { album: 'Albüm', track: 'Şarkı', video: 'Klip yayını', platforms: 'Platformlarda', length: 'Süre', lyrics: 'Söz', music: 'Müzik', both: 'Söz & müzik', arr: 'Aranje', director: 'Yönetmen' },
@@ -139,7 +139,7 @@ export const songPage: Record<Locale, SongText> = {
   },
   en: {
     title: (s) => `${s.title} – Azad Bedran | Song & Video`,
-    description: (s) => `“${s.title}”, track ${s.n} of Azad Bedran’s album “Vegerîn” (2026). Lyrics & music: ${by(s, ['both', 'lyrics', 'music'])}. Official video, Spotify, Apple Music and YouTube.`,
+    description: (s) => `“${s.title}”, track ${s.n} of Azad Bedran’s album “Vegerîn” (2026). Lyrics & music: ${by(s, ['both', 'lyrics', 'music'])}. Official video and streaming links.`,
     kicker: (n) => `Vegerîn · Track ${n}`,
     intro: (s) => `“${s.title}” is track ${s.n} of Azad Bedran’s album “Vegerîn”. The official video was released on ${formatDate(s.date, 'en')} on Azad Bedran’s YouTube channel${s.director ? `, directed by ${s.director}` : ''}. Since 22 November 2026 the song has been on all platforms together with the album.`,
     facts: { album: 'Album', track: 'Track', video: 'Video released', platforms: 'On platforms', length: 'Length', lyrics: 'Lyrics', music: 'Music', both: 'Lyrics & music', arr: 'Arrangement', director: 'Director' },
@@ -286,5 +286,5 @@ export const bioSeo: Record<Locale, { title: string; description: string }> = {
   ku: { title: 'Azad Bedran kî ye? Jiyan, albûm û rêwîtiya muzîkê', description: 'Jiyana stranbêjê kurd Azad Bedran: ji Sêwregê heta Amedê, Navenda Çandê ya Dicle Firatê, albûm ji Rêwiyên Şad heta Vegerîn, konser û pirsên ku gelek tên kirin.' },
   tr: { title: 'Azad Bedran kimdir? Biyografi, hayatı ve albümleri', description: 'Kürt şarkıcı Azad Bedran’ın biyografisi: Siverek’ten Diyarbakır’a, Dicle Fırat Kültür Merkezi, Rêwiyên Şad’dan Vegerîn’e albümleri ve sık sorulan sorular.' },
   en: { title: 'Azad Bedran Biography – Life, Albums & Career', description: 'Biography of Kurdish singer Azad Bedran: from Siverek to Diyarbakır, the Dicle Fırat Culture Centre, albums from Rêwiyên Şad to Vegerîn, and FAQs.' },
-  ru: { title: 'Азад Бедран – биография, альбомы и творческий путь', description: 'Биография курдского певца Азада Бедрана: от Сиверека до Диярбакыра, культурный центр «Дикле Фырат», альбомы от Rêwiyên Şad до Vegerîn, концерты и частые вопросы.' },
+  ru: { title: 'Азад Бедран – биография, альбомы и творческий путь', description: 'Биография курдского певца Азада Бедрана: от Сиверека до Диярбакыра, культурный центр «Дикле Фырат», альбомы от Rêwiyên Şad до Vegerîn, концерты и FAQ.' },
 }
