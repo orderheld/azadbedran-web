@@ -7,7 +7,9 @@ import { vegerin } from '@/lib/album'
 import { concertSlug, hasPage } from '@/lib/concert-pages'
 import { gateEnabled } from '@/lib/gate'
 
-export const revalidate = 3600
+// Bei jedem Abruf neu erzeugen: Die ISR-Variante (revalidate) wurde auf Vercel nicht
+// erneuert (27.12.2026: 2 Tage alt, vergangenes Basel-Konzert noch drin)
+export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Solange der Passwortschutz aktiv ist, gibt es nur die Startseite je Sprache
